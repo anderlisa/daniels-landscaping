@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daniel's Landscaping — Gallery & Contact</title>
+    <link rel="stylesheet" href="color-style-2.css" />
+</head>
+
+<body>
+    <header>
+        <img src="images/logo.png" alt="Daniel's Landscaping logo" class="logo">
+        <h1>Daniel's Landscaping</h1>
+        <p>Tree Cutting Master • Friendly Service • Plants · Stones · Water</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="gallery-contact.html" class="active">Gallery</a>
+        <a href="gallery-contact.html#contact">Contact</a>
+        <a href="index.html#about">About</a>
+    </nav>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h3>Gallery</h3>
+
+        <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="plants">Plants</button>
+            <button class="chip" data-filter="stone">Stone</button>
+            <button class="chip" data-filter="water">Water</button>
+        </div>
+
+        <div class="gallery">
+            <!-- Plants -->
+            <figure class="card" data-cat="plants">
+                <!--<img src="https://images.unsplash.com/photo-1472145246862-b24cf25c4a36?q=80&w=1200&auto=format&fit=crop"
+                    alt="Native plants with stone path" />-->
+                <figcaption class="meta"><strong>Plants</strong><span class="badge">Plants</span></figcaption>
+            </figure>
+            <figure class="card" data-cat="plants">
+                <!--<img src="https://images.unsplash.com/photo-1467043153537-a4fddbdb2ff0?q=80&w=1200&auto=format&fit=crop"
+                    alt="Shrubs and mulch bed" />-->
+                <figcaption class="meta"><strong>Shrubs & Mulch</strong><span class="badge">Plants</span></figcaption>
+            </figure>
+
+            <!-- Stone -->
+            <figure class="card" data-cat="stone">
+                <!--<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop"
+                    alt="Backyard hardscape patio" />-->
+                <figcaption class="meta"><strong>Hardscape</strong><span class="badge">Stone</span></figcaption>
+            </figure>
+            <figure class="card" data-cat="stone">
+                <!--<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop"
+                    alt="tree planting tree cutting" />-->
+                <figcaption class="meta"><strong>Tree Service</strong><span class="badge">Tree</span></figcaption>
+            </figure>
+
+            <!-- Water -->
+            <!-- <figure class="card" data-cat="water">
+                <img src="https://images.unsplash.com/photo-1486520299386-6d106b22014b?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Water feature">
+                <figcaption class="meta"><strong>Water Feature</strong><span class="badge">Water</span></figcaption>
+            </figure>-->
+
+            <figure class="card" data-cat="water">
+                <!--<img src="https://images.unsplash.com/photo-1508610048659-a06f1d5a30db?q=80&w=1200&auto=format&fit=crop"
+                    alt="Garden pond" />-->
+                <figcaption class="meta"><strong>Garden Pond</strong><span class="badge">Water</span></figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h3>Contact</h3>
+        <div class="grid two">
+            <div class="panel">
+                <form onsubmit="handleSubmit(event)">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" required placeholder="Your full name" />
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required placeholder="you@example.com" />
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required placeholder="Tell us about your project"></textarea>
+                    <button class="cta" type="submit">Request a Quote</button>
+                    <p id="formMsg" class="form-msg" hidden>Thanks! We’ll get back to you shortly.</p>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h4>Get in Touch</h4>
+                <p><strong>Phone:</strong> (555) 123-4567</p>
+                <p><strong>Email:</strong> hello@danielslandscaping.com</p>
+                <p><strong>Service Area:</strong> Utah communities</p>
+                <p><em>Tip:</em> In Webflow, connect this form to email/Zapier for real leads.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Daniel's Landscaping • Serving Utah Communities</p>
+    </footer>
+
+    <script>
+        // Gallery filters
+        const chips = document.querySelectorAll('.chip');
+        const cards = document.querySelectorAll('.gallery .card');
+        chips.forEach(chip => chip.addEventListener('click', () => {
+            chips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            const f = chip.dataset.filter;
+            cards.forEach(card => {
+                card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+            });
+        }));
+
+        // Form handler (static demo)
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('formMsg').hidden = false;
+            e.target.reset();
+        }
+    </script>
+</body>
+
+</html>
